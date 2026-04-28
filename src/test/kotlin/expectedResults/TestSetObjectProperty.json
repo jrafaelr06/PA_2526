@@ -1,0 +1,12 @@
+{
+    "$type": "Date",
+    "day": 31,
+    "month": 4,
+    "year": 2026,
+    "nextDate": {
+        "$type": "Date",
+        "day": 31,
+        "month": 4,
+        "year": 2027
+    }
+}
