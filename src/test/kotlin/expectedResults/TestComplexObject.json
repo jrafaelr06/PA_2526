@@ -1,10 +1,10 @@
 {
-    "$type": "Event",
-    "title": "Party",
-    "date": {
-        "$type": "Date",
-        "day": 31,
-        "month": 4,
-        "year": 2027
-    }
+  "$type": "Event",
+  "date": {
+    "$type": "Date",
+    "day": 31,
+    "month": 4,
+    "year": 2026
+  },
+  "title": "Party"
 }

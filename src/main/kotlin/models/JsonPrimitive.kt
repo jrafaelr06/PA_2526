@@ -13,4 +13,16 @@ class JsonPrimitive<T>(
     fun clearValue() {
         this.value = null
     }
+
+    override fun toString() : String {
+        return when (value) {
+            null -> "null"
+            is String -> "\"${value}\""
+            else -> value.toString()
+        }
+    }
+
+    override fun toString(iteration : Int) : String {
+        return toString()
+    }
 }

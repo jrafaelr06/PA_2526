@@ -1,48 +1,48 @@
 [
-    {
-        "$type": "Task",
-        "description": "teste",
-        "deadline": {
-            "$type": "Date",
-            "day": 31,
-            "month": 4,
-            "year": 2027
-        },
-        "dependencies": [
-            {
-                "$type": "Task",
-                "description": "inside",
-                "deadline": {
-                    "$type": "Date",
-                    "day": 31,
-                    "month": 4,
-                    "year": 2027
-                },
-                "dependencies": []
-            }
-        ]
+  {
+    "$type": "Task",
+    "deadline": {
+      "$type": "Date",
+      "day": 31,
+      "month": 4,
+      "year": 2026
     },
-    {
+    "dependencies": [
+      {
         "$type": "Task",
-        "description": "teste",
         "deadline": {
-            "$type": "Date",
-            "day": 31,
-            "month": 4,
-            "year": 2027
+          "$type": "Date",
+          "day": 31,
+          "month": 4,
+          "year": 2026
         },
-        "dependencies": [
-            {
-                "$type": "Task",
-                "description": "inside",
-                "deadline": {
-                    "$type": "Date",
-                    "day": 31,
-                    "month": 4,
-                    "year": 2027
-                },
-                "dependencies": []
-            }
-        ]
-    }
+        "dependencies": [],
+        "description": "inside"
+      }
+    ],
+    "description": "teste"
+  },
+  {
+    "$type": "Task",
+    "deadline": {
+      "$type": "Date",
+      "day": 31,
+      "month": 4,
+      "year": 2026
+    },
+    "dependencies": [
+      {
+        "$type": "Task",
+        "deadline": {
+          "$type": "Date",
+          "day": 31,
+          "month": 4,
+          "year": 2026
+        },
+        "dependencies": [],
+        "description": "inside"
+      }
+    ],
+    "description": "teste"
+  }
 ]
