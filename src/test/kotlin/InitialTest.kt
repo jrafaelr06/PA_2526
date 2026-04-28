@@ -1,3 +1,4 @@
+import com.sun.jdi.PrimitiveValue
 import models.Date
 import models.Event
 import models.JsonArray
@@ -18,6 +19,32 @@ class InitialTest {
         // While prettify doesn't work
         inputString = inputString.replace(Regex("""(\r\n)|\n|\t|\s"""), "")
         return inputString
+    }
+
+    @Test
+    fun testGetPrimitiveValue() {
+        val primitive = JsonPrimitive(12)
+        val value = primitive.getValue()
+
+        Assert.assertEquals(12, value)
+    }
+
+    @Test
+    fun testSetPrimitiveValue() {
+        val primitive = JsonPrimitive(12)
+        primitive.setValue(1)
+        val value = primitive.getValue()
+
+        Assert.assertEquals(1, value)
+    }
+
+    @Test
+    fun testClearPrimitiveValue() {
+        val primitive = JsonPrimitive(12)
+        primitive.clearValue()
+        val value = primitive.getValue()
+
+        Assert.assertNull(value)
     }
 
     @Test
@@ -90,7 +117,7 @@ class InitialTest {
         val task = Task("teste", d, listOf(insideTask))
 
         val json = ProJson().toJson(task::class) as JsonObject
-        var property = JsonPrimitive() // TODO: criar uma primitiva com 360
+        var property = JsonPrimitive(360)
         val result = json.setProperty("duration", property)
 
         val expectedResult = getExpectedResult("TestSetNewProperty")
@@ -103,7 +130,7 @@ class InitialTest {
         val d = Date(31, 4, 2026)
 
         val json = ProJson().toJson(d::class) as JsonObject
-        var property = JsonPrimitive() // TODO: criar uma primitiva com 28
+        var property = JsonPrimitive(28)
         val result = json.setProperty("day", property)
 
         val expectedResult = getExpectedResult("TestSetExistingProperty")
@@ -163,7 +190,7 @@ class InitialTest {
     fun testAddToList() {
         val values = listOf(1, 2, null, 4)
         val json = ProJson().toJson(values::class) as JsonArray
-        var property = JsonPrimitive() // TODO: criar uma primitiva com 28
+        var property = JsonPrimitive(28)
 
         json.add(property)
 
