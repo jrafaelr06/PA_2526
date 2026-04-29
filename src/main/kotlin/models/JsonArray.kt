@@ -1,5 +1,7 @@
 package models
 
+import logic.toJsonValue
+
 /**
  * @param[list] description
  */
@@ -18,8 +20,8 @@ class JsonArray(list : Iterable<Any?>) : JsonValue() {
     }
 
     /**
-     * @param[index] description
-     * @return description
+     * @param[index] index of the wanted value
+     * @return if found returns correspondent value else returns null
      */
     fun get(index : Int) : JsonValue? {
         return try {
@@ -50,20 +52,6 @@ class JsonArray(list : Iterable<Any?>) : JsonValue() {
      */
     fun removeLast() : JsonValue? {
         return valuesList.removeLast()
-    }
-
-    private fun toJsonValue(value : Any?) : JsonValue? {
-        return when (value) {
-            null -> JsonPrimitive<Any?>(null)
-
-            is String,
-            is Boolean,
-            is Number -> JsonPrimitive(value)
-
-            is Iterable<*> -> JsonArray(value)
-
-            else -> JsonObject(value)
-        }
     }
 
     override fun toString() : String {

@@ -1,5 +1,6 @@
 package models
 
+import logic.toJsonValue
 import kotlin.reflect.full.memberProperties
 
 /**
@@ -44,20 +45,6 @@ class JsonObject(
      */
     fun removeProperty(key: String) : JsonValue? {
         return properties.remove(key)
-    }
-
-    private fun toJsonValue(value : Any?) : JsonValue? {
-        return when (value) {
-            null -> JsonPrimitive<Any?>(null)
-
-            is String,
-            is Boolean,
-            is Number -> JsonPrimitive(value)
-
-            is Iterable<*> -> JsonArray(value)
-
-            else -> JsonObject(value)
-        }
     }
 
     override fun toString(): String {

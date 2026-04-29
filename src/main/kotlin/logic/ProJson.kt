@@ -1,3 +1,5 @@
+package logic
+
 import models.JsonArray
 import models.JsonObject
 import models.JsonValue
