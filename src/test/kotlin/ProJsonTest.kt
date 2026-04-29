@@ -1,4 +1,3 @@
-import logic.ProJson
 import models.Date
 import models.Event
 import models.JsonArray
@@ -32,8 +31,8 @@ class ProJsonTest {
     @Test
     fun testObjectWithList() {
         val d = Date(31, 4, 2026)
-        val insideTask = Task("inside", d, listOf())
-        val task = Task("teste", d, listOf(insideTask))
+        val insideTask = Task(false, "inside", d, listOf())
+        val task = Task(false, "teste", d, listOf(insideTask))
 
         val json = ProJson().toJson(task) as JsonObject
 
@@ -44,8 +43,8 @@ class ProJsonTest {
     @Test
     fun testListWithObject() {
         val d = Date(31, 4, 2026)
-        val insideTask = Task("inside", d, listOf())
-        val task = Task("teste", d, listOf(insideTask))
+        val insideTask = Task(false, "inside", d, listOf())
+        val task = Task(false, "teste", d, listOf(insideTask))
         val list = listOf(task, task)
 
         val json = ProJson().toJson(list) as JsonArray

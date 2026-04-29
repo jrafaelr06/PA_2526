@@ -1,10 +1,9 @@
 package models
 
+import logic.Ignore
 import logic.JsonProperty
 import logic.toJsonValue
 import java.util.UUID
-import kotlin.reflect.KClass
-import kotlin.reflect.KMutableProperty
 import kotlin.reflect.full.findAnnotation
 import kotlin.reflect.full.hasAnnotation
 import kotlin.reflect.full.memberProperties
@@ -26,6 +25,10 @@ class JsonObject(
 
         properties[$$"$type"] = JsonPrimitive(this.type)
         for (property in kClass.memberProperties) {
+            if (property.hasAnnotation<Ignore>()) {
+                continue
+            }
+
             var name = property.name
             if (property.hasAnnotation<JsonProperty>()) {
                 name = property.findAnnotation<JsonProperty>()!!.name

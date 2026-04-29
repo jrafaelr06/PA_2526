@@ -22,8 +22,8 @@ class JsonObjectTest {
         val newValue = 360
 
         val d = Date(31, 4, 2026)
-        val insideTask = Task("inside", d, listOf())
-        val task = Task("teste", d, listOf(insideTask))
+        val insideTask = Task(false, "inside", d, listOf())
+        val task = Task(false, "teste", d, listOf(insideTask))
 
         val jsonObject = JsonObject(task)
         jsonObject.setProperty("duration", newValue)
