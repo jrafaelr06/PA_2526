@@ -1,6 +1,6 @@
 {
   "$type": "Event",
-  "date": {
+  "startDate": {
     "$type": "Date",
     "day": 31,
     "month": 4,

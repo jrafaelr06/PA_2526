@@ -1,6 +1,12 @@
 package models
 
+import logic.JsonProperty
 import logic.toJsonValue
+import java.util.UUID
+import kotlin.reflect.KClass
+import kotlin.reflect.KMutableProperty
+import kotlin.reflect.full.findAnnotation
+import kotlin.reflect.full.hasAnnotation
 import kotlin.reflect.full.memberProperties
 
 /**
@@ -10,14 +16,21 @@ class JsonObject(
     source : Any
 ) : JsonValue() {
 
+    private val _id : UUID = UUID.randomUUID()
+    private val type : String
     private val properties: MutableMap<String, JsonValue?> = mutableMapOf()
 
     init {
         val kClass = source::class
+        this.type = kClass.simpleName.toString()
 
-        properties[$$"$type"] = JsonPrimitive(kClass.simpleName.toString())
+        properties[$$"$type"] = JsonPrimitive(this.type)
         for (property in kClass.memberProperties) {
-            val name = property.name
+            var name = property.name
+            if (property.hasAnnotation<JsonProperty>()) {
+                name = property.findAnnotation<JsonProperty>()!!.name
+            }
+
             val value = property.getter.call(source)
 
             properties[name] = toJsonValue(value)

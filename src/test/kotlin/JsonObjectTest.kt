@@ -55,9 +55,9 @@ class JsonObjectTest {
         val event = Event("festa", d)
 
         val jsonObject = JsonObject(event)
-        val nestedObject = jsonObject.getValue("date") as JsonObject
+        val nestedObject = jsonObject.getValue("startDate") as JsonObject
         nestedObject.setProperty("day", newValue)
-        val nestedObjectAgain = jsonObject.getValue("date") as JsonObject
+        val nestedObjectAgain = jsonObject.getValue("startDate") as JsonObject
         val nestedPrimitive = nestedObjectAgain.getValue("day") as JsonPrimitive<*>
         val result = nestedPrimitive.getValue()
 
