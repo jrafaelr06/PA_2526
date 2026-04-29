@@ -2,6 +2,9 @@ package models
 
 import kotlin.reflect.full.memberProperties
 
+/**
+ *  @param[source] description
+ */
 class JsonObject(
     source : Any
 ) : JsonValue() {
@@ -20,14 +23,25 @@ class JsonObject(
         }
     }
 
+    /**
+     * @param[key] description
+     * @return description
+     */
     fun getValue(key: String): JsonValue? {
         return properties[key]
     }
 
+    /**
+     * @param[key] description
+     */
     fun setProperty(key: String, value: Any?) {
         properties[key] = toJsonValue(value)
     }
 
+    /**
+     * @param[key] description
+     * @return removed value
+     */
     fun removeProperty(key: String) : JsonValue? {
         return properties.remove(key)
     }

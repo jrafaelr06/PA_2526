@@ -1,17 +1,29 @@
 package models
 
+/**
+ * @param[T] description
+ */
 class JsonPrimitive<T>(
     private var value: T? = null
 ) : JsonValue() {
 
+    /**
+     * @return description
+     */
     fun getValue(): T? = value
 
-    fun setValue(value: T?) {
-        this.value = value
+    /**
+     * @param[newValue] description
+     */
+    fun setValue(newValue: T?) {
+        value = newValue
     }
 
+    /**
+     *
+     */
     fun clearValue() {
-        this.value = null
+        value = null
     }
 
     override fun toString() : String {
