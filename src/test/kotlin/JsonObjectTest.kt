@@ -63,4 +63,15 @@ class JsonObjectTest {
 
         Assert.assertEquals(newValue, result)
     }
+
+    @Test
+    fun testRemovePropertyObject() {
+        val d = Date(31, 4, 2026)
+
+        val jsonObject = JsonObject(d)
+        jsonObject.removeProperty("day")
+        val value = jsonObject.getValue("day")
+
+        Assert.assertEquals(null, value)
+    }
 }

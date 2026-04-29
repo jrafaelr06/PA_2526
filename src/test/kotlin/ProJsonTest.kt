@@ -11,7 +11,7 @@ import java.io.InputStream
 class ProJsonTest {
     private fun getExpectedResult(fileName: String): String {
         val inputStream: InputStream = File("src/test/kotlin/expectedResults/${fileName}.json").inputStream()
-        var inputString = inputStream.bufferedReader().use { it.readText() }
+        val inputString = inputStream.bufferedReader().use { it.readText() }
         inputStream.close()
 
         return inputString
