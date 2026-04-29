@@ -1,5 +1,11 @@
 package models
 
+import logic.Ignore
+import logic.JsonProperty
+import logic.toJsonValue
+import java.util.UUID
+import kotlin.reflect.full.findAnnotation
+import kotlin.reflect.full.hasAnnotation
 import kotlin.reflect.full.memberProperties
 
 /**
@@ -9,14 +15,25 @@ class JsonObject(
     source : Any
 ) : JsonValue() {
 
+    private val _id : UUID = UUID.randomUUID()
+    private val type : String
     private val properties: MutableMap<String, JsonValue?> = mutableMapOf()
 
     init {
         val kClass = source::class
+        this.type = kClass.simpleName.toString()
 
-        properties[$$"$type"] = JsonPrimitive(kClass.simpleName.toString())
+        properties[$$"$type"] = JsonPrimitive(this.type)
         for (property in kClass.memberProperties) {
-            val name = property.name
+            if (property.hasAnnotation<Ignore>()) {
+                continue
+            }
+
+            var name = property.name
+            if (property.hasAnnotation<JsonProperty>()) {
+                name = property.findAnnotation<JsonProperty>()!!.name
+            }
+
             val value = property.getter.call(source)
 
             properties[name] = toJsonValue(value)
@@ -44,20 +61,6 @@ class JsonObject(
      */
     fun removeProperty(key: String) : JsonValue? {
         return properties.remove(key)
-    }
-
-    private fun toJsonValue(value : Any?) : JsonValue? {
-        return when (value) {
-            null -> JsonPrimitive<Any?>(null)
-
-            is String,
-            is Boolean,
-            is Number -> JsonPrimitive(value)
-
-            is Iterable<*> -> JsonArray(value)
-
-            else -> JsonObject(value)
-        }
     }
 
     override fun toString(): String {

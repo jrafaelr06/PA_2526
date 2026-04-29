@@ -20,7 +20,7 @@ class JsonPrimitive<T>(
     }
 
     /**
-     *
+     * Set primitive value to null
      */
     fun clearValue() {
         value = null
