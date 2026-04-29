@@ -1,14 +1,25 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-fun main() {
-    val name = "Kotlin"
-    //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-    // to see how IntelliJ IDEA suggests fixing it.
-    println("Hello, " + name + "!")
+import models.JsonArray
 
-    for (i in 1..5) {
-        //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-        // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-        println("i = $i")
-    }
+data class Date (
+    val day: Int,
+    val month: Int,
+    val year: Int
+)
+
+data class Task(
+    val description: String,
+    val deadline: Date?,
+    val dependencies: List<Task>
+)
+
+fun main() {
+    val d = Date(31, 4, 2026)
+    val insideTask = Task("inside", d, listOf())
+    val task = Task("teste", d, listOf(insideTask))
+    val list = listOf(task, task)
+
+    val json = ProJson().toJson(list) as JsonArray
+    json.add(task)
+
+    print(json.toString())
 }
