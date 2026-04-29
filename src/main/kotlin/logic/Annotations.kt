@@ -4,4 +4,4 @@ package logic
 annotation class JsonProperty(val name: String)
 
 @Target(AnnotationTarget.PROPERTY)
-annotation class Ignore()
+annotation class Ignore
