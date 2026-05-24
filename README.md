@@ -5,6 +5,8 @@ The library provides an in-memory model for JSON documents and supports serializ
 
 A key feature of this project is the ability to instantiate JSON elements through reflection. This allows Kotlin objects to be analysed dynamically and converted into the corresponding JSON representation, reducing the amount of manual mapping required from the user of the library.
 
+## How to use
+
 ## Data Types and their methods
 - JsonArray
   - add(element: Any?)

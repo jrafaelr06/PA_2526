@@ -13,7 +13,6 @@ class ProJsonTest {
         val inputStream: InputStream = File("src/test/kotlin/expectedResults/${fileName}.json").inputStream()
         val inputString = inputStream.bufferedReader().use { it.readText() }
         inputStream.close()
-
         return inputString
     }
 

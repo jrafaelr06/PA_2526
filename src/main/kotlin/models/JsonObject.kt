@@ -1,6 +1,6 @@
 package models
 
-import logic.Ignore
+import logic.JsonIgnore
 import logic.JsonProperty
 import logic.toJsonValue
 import java.util.UUID
@@ -25,7 +25,7 @@ class JsonObject(
 
         properties[$$"$type"] = JsonPrimitive(this.type)
         for (property in kClass.memberProperties) {
-            if (property.hasAnnotation<Ignore>()) {
+            if (property.hasAnnotation<JsonIgnore>()) {
                 continue
             }
 
