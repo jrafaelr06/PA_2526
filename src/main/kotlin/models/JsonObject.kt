@@ -8,10 +8,8 @@ import logic.JsonRequired
 import logic.toJsonValue
 import java.util.UUID
 import kotlin.reflect.KClass
-import kotlin.reflect.KMutableProperty
 import kotlin.reflect.full.findAnnotation
 import kotlin.reflect.full.hasAnnotation
-import kotlin.reflect.full.isSubclassOf
 import kotlin.reflect.full.memberProperties
 
 /**
@@ -89,6 +87,18 @@ class JsonObject(
         return properties.remove(key)
     }
 
+    /**
+     * @param[other] description
+     * @return description
+     */
+    override fun equals(other: Any?) : Boolean {
+        if (other == null || other !is JsonObject) {
+            return false
+        }
+
+        return properties == other.properties
+    }
+
     override fun toString(): String {
         return toString(0)
     }
@@ -97,7 +107,6 @@ class JsonObject(
         val indentation = " ".repeat(iteration * 2)
 
         return properties.entries
-            .filter { (key, value) -> value?.ignoreIfNull ?: false }
             .joinToString(
                 prefix =  "{\n",
                 postfix = "\n${indentation}}",
