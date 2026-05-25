@@ -80,7 +80,7 @@ class AnnotationsTest {
         Assert.assertEquals("2026", value)
     }
 
-    @Test(expected = Exception::class)
+    @Test(expected = IllegalArgumentException::class)
     fun testJsonRequiredAnnotation() {
         val date = Date(1, null, null)
         JsonObject(date)

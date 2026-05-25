@@ -29,3 +29,6 @@ annotation class JsonUpperCase
 
 @Target(AnnotationTarget.PROPERTY)
 annotation class JsonLowerCase
+
+@Target(AnnotationTarget.PROPERTY)
+annotation class JsonReference
