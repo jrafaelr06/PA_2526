@@ -1,3 +1,4 @@
 {
+  "$type": "DontIncludeNull",
   "day": 1
 }

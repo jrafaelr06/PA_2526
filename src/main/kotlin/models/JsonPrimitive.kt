@@ -4,7 +4,8 @@ package models
  * @param[T] description
  */
 class JsonPrimitive<T>(
-    private var value: T? = null
+    private var value: T? = null,
+    override val ignoreIfNull: Boolean = false
 ) : JsonValue() {
 
     /**

@@ -5,7 +5,10 @@ import logic.toJsonValue
 /**
  * @param[list] description
  */
-class JsonArray(list : Iterable<Any?>) : JsonValue() {
+class JsonArray(
+    list : Iterable<Any?>,
+    override val ignoreIfNull : Boolean = false
+) : JsonValue() {
     private val valuesList : ArrayList<JsonValue?> = arrayListOf()
 
     init {
@@ -63,10 +66,11 @@ class JsonArray(list : Iterable<Any?>) : JsonValue() {
 
         val indentation = " ".repeat(iteration * 2)
 
-        return valuesList.joinToString(
-            prefix = "[\n",
-            postfix = "\n$indentation]",
-            separator = ",\n"
-        ) { value -> "$indentation  ${ value?.toString(iteration + 1)}" }
+        return valuesList
+            .joinToString(
+                prefix = "[\n",
+                postfix = "\n$indentation]",
+                separator = ",\n"
+            ) { value -> "$indentation  ${ value?.toString(iteration + 1)}" }
     }
 }

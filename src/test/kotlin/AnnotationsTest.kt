@@ -44,7 +44,7 @@ class AnnotationsTest {
         Assert.assertEquals(1, value)
     }
 
-    @Test(expected = Exception::class)
+    @Test(expected = IllegalArgumentException::class)
     fun testJsonPropertyInvalidAnnotation() {
         val invalidAnnotation = InvalidAnnotation(1, 1, 2027)
         JsonObject(invalidAnnotation)
@@ -54,16 +54,16 @@ class AnnotationsTest {
     fun testJsonPropertyForClassAnnotation() {
         val date = Date(1, 1, 2027)
         val classWithDifferentName = ClassWithDifferentName("example")
-        val event = EventTest("teste", date, classWithDifferentName)
+        val event = EventTest("test", date, classWithDifferentName)
         val json = JsonObject(event)
-        val notNullObject = json.getValue("teste")
+        val notNullObject = json.getValue("test")
         val nullObject = json.getValue("wrongName")
 
         Assert.assertNotNull(notNullObject)
         Assert.assertNull(nullObject)
     }
 
-    @Test(expected = Exception::class)
+    @Test(expected = IllegalArgumentException::class)
     fun testJsonPropertyForClassInvalidAnnotation() {
         val classWithDifferentName = ClassWithDifferentName("example")
         val invalidAnnotation = InvalidUse("test", classWithDifferentName)
@@ -107,7 +107,7 @@ class AnnotationsTest {
 
     @Test
     fun testJsonIgnoreNullAnnotation() {
-        val date = Date(1, 1, null)
+        val date = Date(null, 2, null)
         val json = JsonObject(date)
 
         val expectedResult = getExpectedResult("TestIgnoreNull")

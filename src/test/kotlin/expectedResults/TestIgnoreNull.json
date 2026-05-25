@@ -1,4 +1,5 @@
 {
-  "day": 1,
-  "month": 1
+  "$type": "Date",
+  "month": 2,
+  "year": "2026"
 }

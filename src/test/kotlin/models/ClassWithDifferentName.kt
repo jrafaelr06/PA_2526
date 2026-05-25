@@ -5,7 +5,7 @@ import logic.JsonProperty
 import logic.JsonUpperCase
 
 @JsonFlatten
-@JsonProperty("teste")
+@JsonProperty("test")
 data class ClassWithDifferentName(
     @JsonUpperCase
     val name: String
