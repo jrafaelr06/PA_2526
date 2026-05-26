@@ -5,17 +5,17 @@ import models.JsonObject
 import models.JsonPrimitive
 import models.JsonValue
 
-fun toJsonValue(value : Any?) : JsonValue? {
+fun toJsonValue(value : Any?, ignoreNull : Boolean = false, isFlatten : Boolean = false) : JsonValue? {
     return when (value) {
-        null -> JsonPrimitive<Any?>(null)
+        null -> JsonPrimitive<Any?>(null, ignoreNull)
 
         is String,
         is Boolean,
-        is Number -> JsonPrimitive(value)
+        is Number -> JsonPrimitive(value, ignoreNull)
 
-        is Iterable<*> -> JsonArray(value)
+        is Iterable<*> -> JsonArray(value, ignoreNull)
 
-        else -> JsonObject(value)
+        else -> JsonObject(value, isFlatten)
     }
 }
 

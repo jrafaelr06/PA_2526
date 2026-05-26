@@ -3,6 +3,7 @@ package models
 import logic.*
 import java.util.UUID
 import kotlin.reflect.KClass
+import kotlin.reflect.KMutableProperty
 import kotlin.reflect.full.findAnnotation
 import kotlin.reflect.full.hasAnnotation
 import kotlin.reflect.full.memberProperties
@@ -11,7 +12,8 @@ import kotlin.reflect.full.memberProperties
  *  @param[source] description
  */
 class JsonObject(
-    source : Any
+    source : Any,
+    private val isFlatten: Boolean = false
 ) : JsonValue() {
 
     private val _id : UUID = UUID.randomUUID()
@@ -29,6 +31,7 @@ class JsonObject(
 
             var name = property.name
             val propertyClass = property.returnType.classifier as KClass<*>
+            val isFlatten = propertyClass.hasAnnotation<JsonFlatten>()
             if (propertyClass.hasAnnotation<JsonProperty>()) {
                 name = propertyClass.findAnnotation<JsonProperty>()!!.name
             }
@@ -51,20 +54,21 @@ class JsonObject(
                 }
             }
 
+            val ignoreNull = property.hasAnnotation<JsonIgnoreNull>()
             if (property.hasAnnotation<Reference>() && value != null) {
                 if (isPrimitive(value)) {
                     throw IllegalArgumentException("Reference for $name is a primitive.")
                 }
 
                 if (value is Iterable<*>) {
-                    properties[name] = JsonArray(value, true)
+                    properties[name] = JsonArray(value, true, ignoreNull)
                 }
                 else {
                     properties[name] = JsonReference(JsonObject(value))
                 }
             }
             else {
-                properties[name] = toJsonValue(value)
+                properties[name] = toJsonValue(value, ignoreNull, isFlatten)
             }
         }
     }
@@ -179,17 +183,38 @@ class JsonObject(
     override fun toString(iteration : Int) : String {
         val indentation = " ".repeat(iteration * 2)
 
-        val valuesToPrint = mutableMapOf<String, JsonValue?>(
-            $$"$id" to JsonPrimitive(_id.toString()), $$"$type" to JsonPrimitive(type))
-        valuesToPrint += properties
+        var valuesToPrint = properties.toMutableMap()
+        var prefix = ""
+        var postfix = ""
+        if (!isFlatten) {
+            prefix = "{\n"
+            postfix = "\n${indentation}}"
+            val objectData = mutableMapOf<String, JsonValue?>(
+                $$"$id" to JsonPrimitive(_id.toString()), $$"$type" to JsonPrimitive(type))
+            valuesToPrint = (objectData + properties) as MutableMap<String, JsonValue?>
+        }
 
         return valuesToPrint.entries
+            .filter { entry -> entry.value?.toPrint() ?: true }
             .joinToString(
-                prefix =  "{\n",
-                postfix = "\n${indentation}}",
+                prefix =  prefix,
+                postfix = postfix,
                 separator = ",\n"
             ) { (key, value) ->
-                "$indentation  \"$key\": ${value?.toString(iteration + 1)}"
+                if (value?.isFlatten() ?: false) {
+                    value.toString(iteration)
+                }
+                else {
+                    "$indentation  \"$key\": ${value?.toString(iteration + 1)}"
+                }
             }
+    }
+
+    override fun toPrint(): Boolean {
+        return true
+    }
+
+    override fun isFlatten(): Boolean {
+        return isFlatten
     }
 }

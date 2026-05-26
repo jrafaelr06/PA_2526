@@ -16,4 +16,12 @@ class JsonReference(
     override fun toString(iteration : Int) : String {
         return toString()
     }
+
+    override fun toPrint(): Boolean {
+        return true
+    }
+
+    override fun isFlatten(): Boolean {
+        return false
+    }
 }

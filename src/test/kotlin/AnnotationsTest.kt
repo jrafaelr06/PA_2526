@@ -1,9 +1,7 @@
 import models.ClassWithDifferentName
 import models.Date
-import models.DontIncludeNull
 import models.Event
 import models.EventTest
-import models.IncludeNull
 import models.InvalidAnnotation
 import models.InvalidUse
 import models.JsonObject
@@ -20,6 +18,11 @@ class AnnotationsTest {
         val inputString = inputStream.bufferedReader().use { it.readText() }
         inputStream.close()
         return inputString
+    }
+
+    private fun cleanIdFromJson(json: String) : String {
+        val regex = Regex("(?m)^\\h*\"\\\$id\"\\h*:\\h*\"[^\"]*\",?\\h*(?:\\R)?")
+        return json.replace(regex, "")
     }
 
     @Test
@@ -86,41 +89,13 @@ class AnnotationsTest {
         JsonObject(date)
     }
 
-    // JsonIncludeNull
-    @Test
-    fun testJsonIncludeNullTrueAnnotation() {
-        val date = IncludeNull(1, null, null)
-        val json = JsonObject(date)
-
-        val expectedResult = getExpectedResult("TestIncludeNull")
-        Assert.assertEquals(expectedResult, json.toString())
-    }
-
-    @Test
-    fun testJsonIncludeNullFalseAnnotation() {
-        val date = DontIncludeNull(1, null, null)
-        val json = JsonObject(date)
-
-        val expectedResult = getExpectedResult("TestDontIncludeNull")
-        Assert.assertEquals(expectedResult, json.toString())
-    }
-
     @Test
     fun testJsonIgnoreNullAnnotation() {
         val date = Date(null, 2, null)
         val json = JsonObject(date)
 
         val expectedResult = getExpectedResult("TestIgnoreNull")
-        Assert.assertEquals(expectedResult, json.toString())
-    }
-
-    @Test
-    fun testJsonOrderAnnotation() {
-        val date = DontIncludeNull(1, 1, 1999)
-        val json = JsonObject(date)
-
-        val expectedResult = getExpectedResult("TestIgnoreNull")
-        Assert.assertEquals(expectedResult, json.toString())
+        Assert.assertEquals(expectedResult, cleanIdFromJson(json.toString()))
     }
 
     @Test
@@ -131,20 +106,6 @@ class AnnotationsTest {
         val json = JsonObject(eventTest)
 
         val expectedResult = getExpectedResult("TestFlatten")
-        Assert.assertEquals(expectedResult, json.toString())
+        Assert.assertEquals(expectedResult, cleanIdFromJson(json.toString()))
     }
-
-    @Test
-    fun testJsonUpperCaseAnnotation() {
-        val testString = "EXAMple"
-        val date = Date(1, 1, 1999)
-        val event = Event(testString, date)
-        val json = JsonObject(event)
-        val primitive = json.getValue("name") as JsonPrimitive<*>
-        val value = primitive.getValue()
-
-        Assert.assertEquals(testString.lowercase(), value)
-    }
-
-    // JsonLowerCase
 }

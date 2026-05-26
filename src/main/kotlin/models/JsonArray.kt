@@ -7,7 +7,8 @@ import logic.toJsonValue
  */
 class JsonArray(
     list : Iterable<Any?>,
-    toReferences : Boolean = false
+    toReferences : Boolean = false,
+    private val ignoreIfNull : Boolean = false
 ) : JsonValue() {
     private val valuesList : ArrayList<JsonValue?> = arrayListOf()
 
@@ -133,5 +134,13 @@ class JsonArray(
                 postfix = "\n$indentation]",
                 separator = ",\n"
             ) { value -> "$indentation  ${ value?.toString(iteration + 1)}" }
+    }
+
+    override fun toPrint(): Boolean {
+        return !(ignoreIfNull && valuesList.isEmpty())
+    }
+
+    override fun isFlatten(): Boolean {
+        return false
     }
 }

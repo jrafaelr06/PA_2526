@@ -1,9 +1,7 @@
 package models
 
-import logic.JsonIncludeNull
 import logic.JsonProperty
 
-@JsonIncludeNull(false)
 class EventTest (
     val title: String,
     @JsonProperty("startDate")

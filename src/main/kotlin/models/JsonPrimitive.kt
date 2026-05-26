@@ -4,7 +4,8 @@ package models
  * @param[T] description
  */
 class JsonPrimitive<T>(
-    private var value: T? = null
+    private var value: T? = null,
+    private val ignoreIfNull: Boolean = false
 ) : JsonValue() {
 
     /**
@@ -41,5 +42,13 @@ class JsonPrimitive<T>(
 
     override fun toString(iteration : Int) : String {
         return toString()
+    }
+
+    override fun toPrint(): Boolean {
+        return !(ignoreIfNull && value == null)
+    }
+
+    override fun isFlatten(): Boolean {
+        return false
     }
 }
