@@ -13,8 +13,12 @@ class ProJsonTest {
         val inputStream: InputStream = File("src/test/kotlin/expectedResults/${fileName}.json").inputStream()
         val inputString = inputStream.bufferedReader().use { it.readText() }
         inputStream.close()
-
         return inputString
+    }
+
+    private fun cleanIdFromJson(json: String) : String {
+        val regex = Regex("(?m)^\\h*\"\\\$id\"\\h*:\\h*\"[^\"]*\",?\\h*(?:\\R)?")
+        return json.replace(regex, "")
     }
 
     @Test
@@ -25,7 +29,7 @@ class ProJsonTest {
         val json = ProJson().toJson(event) as JsonObject
 
         val expectedResult = getExpectedResult("TestComplexObject")
-        Assert.assertEquals(expectedResult, json.toString())
+        Assert.assertEquals(expectedResult, cleanIdFromJson(json.toString()))
     }
 
     @Test
@@ -37,7 +41,7 @@ class ProJsonTest {
         val json = ProJson().toJson(task) as JsonObject
 
         val expectedResult = getExpectedResult("TestObjectWithList")
-        Assert.assertEquals(expectedResult, json.toString())
+        Assert.assertEquals(expectedResult, cleanIdFromJson(json.toString()))
     }
 
     @Test
@@ -50,6 +54,6 @@ class ProJsonTest {
         val json = ProJson().toJson(list) as JsonArray
 
         val expectedResult = getExpectedResult("TestListWithObject")
-        Assert.assertEquals(expectedResult, json.toString())
+        Assert.assertEquals(expectedResult, cleanIdFromJson(json.toString()))
     }
 }

@@ -1,0 +1,11 @@
+{
+  "$type": "EventTest",
+  "startDate": {
+    "$type": "Date",
+    "day": 1,
+    "month": 1,
+    "year": 1999
+  },
+  "title": "test",
+  "name": "example"
+}

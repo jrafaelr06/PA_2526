@@ -1,0 +1,28 @@
+[
+  {
+    "$id": "1",
+    "$type": "EventWithReference",
+    "date": {
+      "$id": "2",
+      "$type": "Date",
+      "day": 30,
+      "month": 2,
+      "year": 2026
+    },
+    "event": null,
+    "title": "differentName"
+  },
+  {
+    "$id": "3",
+    "$type": "EventWithReference",
+    "date": {
+      "$id": "4",
+      "$type": "Date",
+      "day": 30,
+      "month": 2,
+      "year": 2026
+    },
+    "event": { "$ref": "1" },
+    "title": "test"
+  }
+]
