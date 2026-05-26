@@ -1,11 +1,6 @@
 package models
 
-import logic.JsonDefault
-import logic.JsonIgnore
-import logic.JsonIgnoreNull
-import logic.JsonProperty
-import logic.JsonRequired
-import logic.toJsonValue
+import logic.*
 import java.util.UUID
 import kotlin.reflect.KClass
 import kotlin.reflect.full.findAnnotation
@@ -16,8 +11,7 @@ import kotlin.reflect.full.memberProperties
  *  @param[source] description
  */
 class JsonObject(
-    source : Any,
-    override val ignoreIfNull : Boolean = false
+    source : Any
 ) : JsonValue() {
 
     private val _id : UUID = UUID.randomUUID()
@@ -28,7 +22,6 @@ class JsonObject(
         val kClass = source::class
         this.type = kClass.simpleName.toString()
 
-        properties[$$"$type"] = JsonPrimitive(this.type)
         for (property in kClass.memberProperties) {
             if (property.hasAnnotation<JsonIgnore>()) {
                 continue
@@ -48,8 +41,6 @@ class JsonObject(
                 throw IllegalArgumentException("Property with JsonProperty $name already exists.")
             }
 
-            var ignoreIfNull = property.hasAnnotation<JsonIgnoreNull>()
-
             var value = property.getter.call(source)
             if (value == null) {
                 if (property.hasAnnotation<JsonDefault>()) {
@@ -60,7 +51,21 @@ class JsonObject(
                 }
             }
 
-            properties[name] = toJsonValue(value, ignoreIfNull)
+            if (property.hasAnnotation<Reference>() && value != null) {
+                if (isPrimitive(value)) {
+                    throw IllegalArgumentException("Reference for $name is a primitive.")
+                }
+
+                if (value is Iterable<*>) {
+                    properties[name] = JsonArray(value, true)
+                }
+                else {
+                    properties[name] = JsonReference(JsonObject(value))
+                }
+            }
+            else {
+                properties[name] = toJsonValue(value)
+            }
         }
     }
 
@@ -70,6 +75,10 @@ class JsonObject(
      */
     fun getValue(key: String): JsonValue? {
         return properties[key]
+    }
+
+    fun getId(): String {
+        return _id.toString()
     }
 
     /**
@@ -87,6 +96,51 @@ class JsonObject(
         return properties.remove(key)
     }
 
+    fun getReferences() : List<JsonReference> {
+        val references = arrayListOf<JsonReference>()
+        for (property in properties.values) {
+            when (property) {
+                is JsonReference -> references.add(property)
+                is JsonArray -> references.addAll(property.getReferences())
+                is JsonObject -> references.addAll(property.getReferences())
+            }
+        }
+
+        return references
+    }
+
+    fun getReferenceId(value : JsonValue) : String? {
+        for (property in properties.values) {
+            if (property is JsonObject) {
+                if (property == value) {
+                    return property._id.toString()
+                }
+
+                val idReference = property.getReferenceId(value)
+                if (idReference != null) {
+                    return idReference
+                }
+            }
+
+            if (property is JsonArray) {
+                val idReference = property.getReferenceId(value)
+                if (idReference != null) {
+                    return idReference
+                }
+            }
+        }
+
+        return null
+    }
+
+    fun fillReferences() {
+        val references = getReferences()
+        for (reference in references) {
+            val referenceId = getReferenceId(reference) ?: throw IllegalArgumentException("Invalid Reference.")
+            reference.fillId(referenceId)
+        }
+    }
+
     /**
      * @param[other] description
      * @return description
@@ -96,7 +150,26 @@ class JsonObject(
             return false
         }
 
-        return properties == other.properties
+        if (type != other.type) {
+            return false
+        }
+
+        if (properties.size != other.properties.size) {
+            return false
+        }
+
+        for ((key, value) in properties) {
+            if (!other.properties.containsKey(key)) {
+                return false
+            }
+
+            val otherValue = other.properties[key]
+            if (otherValue != value) {
+                return false
+            }
+        }
+
+        return true
     }
 
     override fun toString(): String {
@@ -106,7 +179,11 @@ class JsonObject(
     override fun toString(iteration : Int) : String {
         val indentation = " ".repeat(iteration * 2)
 
-        return properties.entries
+        val valuesToPrint = mutableMapOf<String, JsonValue?>(
+            $$"$id" to JsonPrimitive(_id.toString()), $$"$type" to JsonPrimitive(type))
+        valuesToPrint += properties
+
+        return valuesToPrint.entries
             .joinToString(
                 prefix =  "{\n",
                 postfix = "\n${indentation}}",

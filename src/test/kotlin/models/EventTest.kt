@@ -1,6 +1,5 @@
 package models
 
-import logic.JsonFlatten
 import logic.JsonIncludeNull
 import logic.JsonProperty
 

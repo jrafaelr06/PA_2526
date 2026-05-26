@@ -7,12 +7,19 @@ import logic.toJsonValue
  */
 class JsonArray(
     list : Iterable<Any?>,
-    override val ignoreIfNull : Boolean = false
+    toReferences : Boolean = false
 ) : JsonValue() {
     private val valuesList : ArrayList<JsonValue?> = arrayListOf()
 
     init {
-        list.forEach { valuesList.add(toJsonValue(it)) }
+        list.forEach {
+            if (toReferences && it != null) {
+                valuesList.add(JsonReference(JsonObject(it)))
+            }
+            else {
+                valuesList.add(toJsonValue(it))
+            }
+        }
     }
 
     /**
@@ -55,6 +62,60 @@ class JsonArray(
      */
     fun removeLast() : JsonValue? {
         return valuesList.removeLast()
+    }
+
+    fun getReferences() : List<JsonReference> {
+        val references = ArrayList<JsonReference>()
+        for (value in valuesList) {
+            when (value) {
+                is JsonReference -> references.add(value)
+                is JsonArray -> references.addAll(value.getReferences())
+                is JsonObject -> references.addAll(value.getReferences())
+            }
+        }
+
+        return references
+    }
+
+    fun getReferenceId(value : JsonValue) : String? {
+        for (element in valuesList) {
+            if (element is JsonObject) {
+                if (element == value) {
+                    return element.getId()
+                }
+
+                val idReference = element.getReferenceId(value)
+                if (idReference != null) {
+                    return idReference
+                }
+            }
+
+            if (element is JsonArray) {
+                val idReference = element.getReferenceId(value)
+                if (idReference != null) {
+                    return idReference
+                }
+            }
+        }
+
+        return null
+    }
+
+    fun fillReferences() {
+        val references = getReferences()
+        for (reference in references) {
+            val referenceId = getReferenceId(reference.reference) ?: throw IllegalArgumentException("Invalid Reference.")
+            reference.fillId(referenceId)
+        }
+    }
+
+    override fun equals(other: Any?): Boolean {
+        if (other !is JsonArray) {
+            return false
+        }
+
+        return valuesList.size == other.valuesList.size
+                && valuesList.toSet() == other.valuesList.toSet()
     }
 
     override fun toString() : String {

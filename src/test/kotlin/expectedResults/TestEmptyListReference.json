@@ -1,0 +1,13 @@
+{
+  "$id": "1",
+  "$type": "TaskWithReference",
+  "deadline": {
+    "$id": "2",
+    "$type": "Date",
+    "day": 30,
+    "month": 2,
+    "year": 2026
+  },
+  "dependencies": [],
+  "description": "T1"
+}

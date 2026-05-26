@@ -1,0 +1,38 @@
+[
+  {
+    "$id": "1",
+    "$type": "TaskWithReference",
+    "deadline": {
+      "$id": "2",
+      "$type": "Date",
+      "day": 30,
+      "month": 2,
+      "year": 2026
+    },
+    "dependencies": [],
+    "description": "T1"
+  },
+  {
+    "$id": "3",
+    "$type": "TaskWithReference",
+    "deadline": {
+      "$id": "4",
+      "$type": "Date",
+      "day": 31,
+      "month": 4,
+      "year": 2026
+    },
+    "dependencies": [],
+    "description": "T2"
+  },
+  {
+    "$id": "5",
+    "$type": "TaskWithReference",
+    "deadline": null,
+    "dependencies": [
+      { "$ref": "1" },
+      { "$ref": "3" }
+    ],
+    "description": "T3"
+  }
+]

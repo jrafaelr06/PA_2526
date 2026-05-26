@@ -1,9 +1,9 @@
 package models
 
-import logic.JsonReference
+import logic.Reference
 
 class InvalidDate (
-    @JsonReference
+    @Reference
     val day: Int?,
     val month: Int?,
     val year: Int?

@@ -4,8 +4,7 @@ package models
  * @param[T] description
  */
 class JsonPrimitive<T>(
-    private var value: T? = null,
-    override val ignoreIfNull: Boolean = false
+    private var value: T? = null
 ) : JsonValue() {
 
     /**
@@ -25,6 +24,11 @@ class JsonPrimitive<T>(
      */
     fun clearValue() {
         value = null
+    }
+
+    override fun equals(other: Any?): Boolean {
+        if (other !is JsonPrimitive<*>) return false
+        return value == other.value
     }
 
     override fun toString() : String {
